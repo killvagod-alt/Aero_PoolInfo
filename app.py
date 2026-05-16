@@ -6,9 +6,9 @@ import json
 # --- Constants & ABI ---
 # --- 常數與 ABI ---
 RPC_OPTIONS = [
+    "https://base.rpc.sentio.xyz",
     "https://base.api.pocket.network",
     "https://1rpc.io/base",
-    "https://base.rpc.sentio.xyz",
     "https://mainnet.base.org"
 ]
 DEFAULT_POOL = "0xa41Bc0AFfbA7Fd420d186b84899d7ab2aC57fcD1" # AERO/USDC 預設地址
@@ -244,6 +244,13 @@ if st.button("🚀 查詢流動性深度 (Query Liquidity)", type="primary"):
             amt0 = calc_amount0(L_active, sqrtP_curr, sqrtP_upper)
             amt1 = calc_amount1(L_active, sqrtP_lower, sqrtP_curr)
 
+        # 4. 活躍流動性價值計算 (根據用戶要求使用 Token 2 / Token1 作為基準)
+        # 公式: (Token 2 數量) + (Token 1 數量 * 當前價格) 
+        # 注意: curr_p 是 Token2/Token1 (即 sym1/sym0)，所以 amt0 * curr_p = Token2 價值
+        t0_val_in_t1 = (amt0 / (10**dec0)) * curr_p
+        t1_val = amt1 / (10**dec1)
+        total_active_val_t1 = t0_val_in_t1 + t1_val
+
         # 3. 顯示結果
         st.success("查詢成功！")
         
@@ -251,7 +258,7 @@ if st.button("🚀 查詢流動性深度 (Query Liquidity)", type="primary"):
         m_c1, m_c2, m_c3 = st.columns(3)
         m_c1.metric("當前價格", f"{curr_p:.8f}", f"{sym1}/{sym0}")
         m_c2.metric("當前 Tick", f"{curr_tick}")
-        m_c3.metric("活躍流動性 (L)", f"{L_active:,.0f}")
+        m_c3.metric(f"活躍流動性價值 ({sym0})", f"{total_active_val_t1:,.2f}")
 
         st.subheader("🎯 區間分析")
         r_c1, r_c2 = st.columns(2)
