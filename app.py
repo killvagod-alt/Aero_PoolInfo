@@ -256,7 +256,7 @@ if st.button("🚀 查詢流動性深度 (Query Liquidity)", type="primary"):
         
         st.subheader("📊 市場現況")
         m_c1, m_c2, m_c3 = st.columns(3)
-        m_c1.metric("當前價格", f"{curr_p:.8f}", f"{sym1}/{sym0}")
+        m_c1.metric("當前價格", f"{curr_p:.8f}", f"{sym0}/{sym1}")
         m_c2.metric("當前 Tick", f"{curr_tick}")
         m_c3.metric(f"活躍流動性價值 ({sym0})", f"{total_active_val_t1:,.2f}")
 
